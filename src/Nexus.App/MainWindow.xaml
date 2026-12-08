@@ -1,0 +1,23 @@
+<Window x:Class="Nexus.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Background="{StaticResource NexusBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <InfoBar x:Name="ErrorBar" Severity="Error" Title="Database error" IsOpen="False" IsClosable="False"/>
+        <NavigationView x:Name="Nav" Grid.Row="1" PaneDisplayMode="Top"
+                        IsSettingsVisible="False" IsBackButtonVisible="Collapsed"
+                        SelectionChanged="OnSelectionChanged">
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="Home" Tag="home"/>
+                <NavigationViewItem Content="Game Library" Tag="library"/>
+                <NavigationViewItem Content="Favorites" Tag="favorites"/>
+                <NavigationViewItem Content="Recently Played" Tag="recent"/>
+                <NavigationViewItem Content="Settings" Tag="settings"/>
+            </NavigationView.MenuItems>
+            <Frame x:Name="ContentFrame"/>
+        </NavigationView>
+    </Grid>
+</Window>
